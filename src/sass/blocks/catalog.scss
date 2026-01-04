@@ -1,0 +1,138 @@
+@use "/src/sass/base/variables.scss" as *;
+@use "/src/sass/base/mixins.scss" as *;
+
+.catalog {
+  padding-top: 50px;
+  &__title {
+    margin-top: 60px;
+  }
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 50px;
+    row-gap: 13px;
+    margin-top: 60px;
+    padding: 13px 35px;
+    border: 1px solid $dark;
+  }
+  &__tab {
+    position: relative;
+    border: none;
+    padding: 0;
+    background: transparent;
+    font-weight: 500;
+    font-size: 20px;
+    font-style: normal;
+    line-height: normal;
+    text-transform: uppercase;
+    color: #000;
+    &_active::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      background-color: #000;
+      bottom: -1px;
+    }
+  }
+  &__content {
+    margin-top: 60px;
+    &-item {
+      flex-direction: column;
+      row-gap: 20px;
+    }
+  }
+  &__card {
+    box-shadow: 5px 5px 10px 0 rgba(0, 0, 0, 0.25);
+    background: $light;
+    width: 100%;
+    &-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    &-img {
+      width: 100%;
+    }
+    &-info {
+      display: flex;
+      flex-direction: column;
+      padding: 11px 12px 17px 12px;
+      row-gap: 8px;
+      border: 1px solid $dark;
+      border-top: none;
+    }
+    &-name,
+    &-price {
+      font-weight: 500;
+      font-size: 16px;
+      color: #000;
+      font-style: normal;
+      line-height: normal;
+    }
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .catalog {
+    &__tabs {
+      display: inline-flex;
+    }
+    &__content {
+      padding: 10px 10px 0 10px;
+      position: relative;
+      @include angle-decoration;
+      &-item {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+    }
+    &__card {
+      width: 340px;
+      min-height: 273px;
+      &-img {
+        height: 198px;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .catalog {
+    &__content {
+      padding: 25px 25px 0 25px;
+      &-item {
+        gap: 35px;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .catalog {
+    padding-top: 40px;
+    &__title {
+      margin-top: 100px;
+    }
+    &__content {
+      &-item {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: 83px;
+        row-gap: 25px;
+      }
+    }
+    &__card {
+      width: 285px;
+      min-height: 250px;
+      &-img {
+        height: 180px;
+        object-fit: cover;
+      }
+    }
+  }
+}

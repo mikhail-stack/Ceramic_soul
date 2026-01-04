@@ -1,0 +1,144 @@
+@use "/src/sass/base/variables.scss" as *;
+
+.header {
+  &__top {
+    display: flex;
+    justify-content: space-between;
+  }
+  &__logo {
+    width: 100px;
+    height: 100px;
+  }
+  &__icons {
+    display: flex;
+    align-items: flex-start;
+    column-gap: 15px;
+    a {
+      display: block;
+      color: $dark;
+      span {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+  &__nav {
+    display: none;
+  }
+  &__menu {
+    padding: 50px 10px;
+    position: fixed;
+    top: 0;
+    left: -100vw;
+    width: 100vw;
+    height: 100vh;
+    background-color: $light;
+    transition: all 0.5s;
+    z-index: 1000;
+    &_active {
+      transform: translateX(100%);
+    }
+    &-close {
+      width: 15px;
+      height: 15px;
+      position: relative;
+      span {
+        display: block;
+        width: 20px;
+        height: 1px;
+        background-color: $dark;
+        &:nth-child(1) {
+          position: absolute;
+          transform: rotate(45deg);
+          top: 7px;
+          left: -3px;
+        }
+        &:nth-child(2) {
+          position: absolute;
+          transform: rotate(-45deg);
+          top: 7px;
+          left: -3px;
+        }
+      }
+    }
+    &-nav {
+      margin-top: 50px;
+      padding-left: 14px;
+      ul {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        padding: 0;
+        list-style-type: none;
+      }
+    }
+    &-link {
+      font-weight: 400;
+      font-size: 20px;
+      line-height: normal;
+      font-style: normal;
+      text-transform: uppercase;
+      color: $dark;
+      text-decoration: none;
+    }
+  }
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  height: 23px;
+  row-gap: 10px;
+  padding-right: 35px;
+  span {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background-color: $dark;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .header {
+    &__nav {
+      display: block;
+      margin-top: 20px;
+      ul {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding-left: 0;
+        list-style-type: none;
+      }
+    }
+    &__link {
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      line-height: normal;
+      text-transform: uppercase;
+      color: $dark;
+    }
+    &__menu {
+      display: none;
+    }
+  }
+  .burger {
+    visibility: hidden;
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .header {
+    &__logo {
+      width: 150px;
+      height: 151px;
+    }
+    &__nav {
+      margin-top: 36px;
+      ul {
+        gap: 60px;
+      }
+    }
+  }
+}
